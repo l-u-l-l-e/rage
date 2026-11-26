@@ -273,42 +273,63 @@ section h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   color: black;
 }
 
-.submission-content {
+.submit-content {
+  width: min(100%, 1000px);
   margin-top: 60px;
+  text-align: left;
 }
 
-.submission-content p {
+.submit-content p {
   font-family: 'NewEdge666Light', sans-serif;
   font-size: clamp(16px, 1.8vw, 24px);
   line-height: 1.6;
   margin-bottom: 30px;
 }
 
-.submission-content .sub {
-  font-family: 'NewEdge666Slanted', sans-serif;
-}
-
-.submission-content a {
+.submit-link {
   display: inline-block;
-  transition: color 0.3s ease;
-  margin-top: 10px;
-  font-family: 'NewEdge666Slanted', sans-serif;
-  font-size: clamp(16px, 1.7vw, 24px);
-  color: #1D30D7;
+  max-width: 100%;
+  padding: 21px 45px;
+  font-family: 'NewEdge666', sans-serif;
+  font-size: clamp(36px, 5.25vw, 72px);
+  line-height: 1.15;
+  text-align: center;
+  color: white;
+  background: #FF00C3;
+  border: 3px solid #1D30D7;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #1D30D7;
   text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, font-family 0.3s ease;
 }
 
-.submission-content a:hover {
-  color: #FFE4FF;
+.submit-link:hover,
+.submit-link:focus-visible {
+  font-family: 'NewEdge666Slanted', sans-serif;
+  background: #1D30D7;
+  border-color: #FF00C3;
+  box-shadow: 3px 3px 0 #FF00C3;
+  transform: translate(3px, 3px);
+}
+
+.submit-link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 8px;
+}
+
+.submit-content p a:not(.submit-link) {
+  color: #1D30D7;
+  text-underline-offset: 0.15em;
 }
 
 .rolling-text {
   position: relative;
   width: 100vw;
+  margin-left: -50px;
   overflow: hidden;
   white-space: nowrap;
   padding: 40px 0;
@@ -502,7 +523,6 @@ section h2 {
   }
 
   .about p,
-  .submission-content p,
   .event-title, 
   .event-description, 
   .stockist-store-name, 
@@ -529,8 +549,16 @@ section h2 {
       }
 
   .rolling-text span {
-    animation: roll-text 30s linear infinite;
-    padding-left: 100%;
+    animation-duration: 30s;
+  }
+
+  .rolling-text {
+    margin-left: -20px;
+  }
+
+  .submit-link {
+    padding: 16px 24px;
+    font-size: clamp(32px, 9vw, 42px);
   }
 
   .events-container, .stockists-container {

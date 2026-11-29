@@ -184,14 +184,23 @@ section h2 {
 .collective-container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 40px 20px;  /* less horizontal space, some vertical */
+  gap: 40px 20px;
   width: 100%;
-  justify-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.member {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 .portrait {
-  width: 200px;   /* up from 150px */
-  height: 200px;  /* up from 150px */
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   object-fit: cover;
   cursor: pointer;
@@ -417,9 +426,11 @@ section h2 {
 .contact-links {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  padding: 20px 0;
-  gap: 15px;
+  text-align: center;
+  gap: 15px 25px;
+  padding: 20px;
 }
 
 .contact-links a {
@@ -473,6 +484,22 @@ section h2 {
   margin-bottom: 10px;
 }
 
+/* ---------- Responsive ---------- */
+
+/* Collective grid: 4 -> 3 -> 2 columns, circles scale fluidly */
+@media (max-width: 1000px) {
+  .collective-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .collective-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 15px;
+  }
+}
+
 @media (max-width: 768px) {
   /* Navigation - Menu items in two centered rows */
   nav {
@@ -482,7 +509,7 @@ section h2 {
     align-items: center;
     text-align: center;
   }
-  
+
   nav ul {
     display: flex;
     justify-content: center;
@@ -503,9 +530,9 @@ section h2 {
 
   .about p,
   .submission-content p,
-  .event-title, 
-  .event-description, 
-  .stockist-store-name, 
+  .event-title,
+  .event-description,
+  .stockist-store-name,
   .stockist-address {
     max-width: 90vw;
     text-align: left;
@@ -517,17 +544,6 @@ section h2 {
     width: 100%;
   }
 
-  .collective-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    width: 100%;
-  }
-
-   .portrait {
-    width: 130px;
-    height: 130px;
-      }
-
   .rolling-text span {
     animation: roll-text 30s linear infinite;
     padding-left: 100%;
@@ -538,10 +554,7 @@ section h2 {
   }
 
   .contact-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    justify-content: center;
-    padding: 20px;
+    padding: 20px 0;
+    gap: 15px 25px;
   }
 }

@@ -282,12 +282,13 @@ section h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start; /* was: center */
   color: black;
 }
 
 .submission-content {
   margin-top: 60px;
+  width: 100%; /* starts at the padding edge like the other sections */
 }
 
 .submission-content p {
@@ -318,6 +319,7 @@ section h2 {
 .rolling-text {
   position: relative;
   width: 100vw;
+  margin-left: -50px; /* cancels the section padding so the marquee stays full-bleed */
   overflow: hidden;
   white-space: nowrap;
   padding: 40px 0;
@@ -537,6 +539,17 @@ section h2 {
     max-width: 90vw;
     text-align: left;
     margin: 0 auto 10px;
+  }
+
+  /* Submit: keep paragraphs on the same left edge as the heading */
+  .submission-content p {
+    max-width: 100%;
+    margin: 0 0 10px;
+  }
+
+  /* Marquee offset matches the 20px mobile section padding */
+  .rolling-text {
+    margin-left: -20px;
   }
 
   .collective h2 {

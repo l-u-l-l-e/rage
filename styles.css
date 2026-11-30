@@ -302,7 +302,7 @@ section h2 {
   font-family: 'NewEdge666Slanted', sans-serif;
 }
 
-.submission-content a {
+.submission-content a:not(.submit-link) {
   display: inline-block;
   transition: color 0.3s ease;
   margin-top: 10px;
@@ -312,8 +312,39 @@ section h2 {
   text-decoration: none;
 }
 
-.submission-content a:hover {
+.submission-content a:not(.submit-link):hover {
   color: #FFE4FF;
+}
+
+.submit-link {
+  display: inline-block;
+  max-width: 100%;
+  padding: 21px 45px;
+  font-family: 'NewEdge666', sans-serif;
+  font-size: clamp(36px, 5.25vw, 72px);
+  line-height: 1.15;
+  text-align: center;
+  color: white;
+  background: #FF00C3;
+  border: 3px solid #1D30D7;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #1D30D7;
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, font-family 0.3s ease;
+}
+
+.submit-link:hover,
+.submit-link:focus-visible {
+  font-family: 'NewEdge666Slanted', sans-serif;
+  background: #1D30D7;
+  border-color: #FF00C3;
+  box-shadow: 3px 3px 0 #FF00C3;
+  transform: translate(3px, 3px);
+}
+
+.submit-link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 8px;
 }
 
 .rolling-text {
@@ -560,6 +591,11 @@ section h2 {
   .rolling-text span {
     animation: roll-text 30s linear infinite;
     padding-left: 100%;
+  }
+
+  .submit-link {
+    padding: 16px 24px;
+    font-size: clamp(32px, 9vw, 42px);
   }
 
   .events-container, .stockists-container {
